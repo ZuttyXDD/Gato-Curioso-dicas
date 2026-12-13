@@ -217,7 +217,7 @@
     });
     searchInput.addEventListener('input', event => renderTools(event.target.value));
 
-    fetch('./lista.json')
+    fetch('lista.json')
       .then(response => {
         if (!response.ok) throw new Error('Não foi possível carregar lista.json');
         return response.json();
