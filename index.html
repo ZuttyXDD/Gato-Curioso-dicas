@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171323">
+  <meta name="description" content="Gato Curioso dicas — ferramentas úteis reunidas em um só lugar.">
+  <title>Gato Curioso dicas</title>
+  <style>
+    :root {
+      --bg: #100e18; --panel: #1b1826; --panel2: #242033;
+      --text: #f7f4ff; --muted: #b8b1c9; --purple: #a78bfa;
+      --purple2: #7c3aed; --line: #393249; --green: #86efac;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--text);
+      background: radial-gradient(ellipse at top, #292044 0, var(--bg) 48%);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
+    }
+    button, a { font: inherit; }
+    .wrap { width: min(1050px, calc(100% - 32px)); margin: auto; }
+    header { padding: 34px 0 24px; }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .logo {
+      width: 54px; height: 54px; border-radius: 18px; display: grid; place-items: center;
+      background: linear-gradient(145deg, #c4b5fd, #7c3aed); font-size: 29px;
+      box-shadow: 0 10px 35px #7c3aed44;
+    }
+    h1 { margin: 0; font-size: clamp(1.55rem, 4vw, 2.2rem); letter-spacing: -.04em; }
+    .tagline { color: var(--muted); margin: 5px 0 0; }
+    main { padding: 18px 0 64px; }
+    .intro { margin: 16px 0 24px; }
+    .intro h2 { font-size: clamp(1.35rem, 3vw, 1.8rem); margin: 0 0 8px; }
+    .intro p { margin: 0; color: var(--muted); line-height: 1.6; }
+    .toolbar { display: flex; gap: 12px; margin: 24px 0; }
+    .search {
+      width: 100%; border: 1px solid var(--line); border-radius: 14px;
+      padding: 14px 16px; color: var(--text); background: #191624; outline: none;
+    }
+    .search:focus { border-color: var(--purple); box-shadow: 0 0 0 3px #a78bfa22; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 15px; }
+    .tool-card {
+      text-align: left; color: inherit; cursor: pointer; min-height: 175px;
+      padding: 20px; border-radius: 18px; border: 1px solid var(--line);
+      background: linear-gradient(150deg, #211d2e, #191624);
+      transition: transform .18s, border-color .18s, background .18s;
+    }
+    .tool-card:hover { transform: translateY(-3px); border-color: #9b82e8; background: #252036; }
+    .tool-icon { font-size: 24px; margin-bottom: 13px; }
+    .tool-card h3 { margin: 0 0 8px; font-size: 1.08rem; }
+    .tool-card p { margin: 0; color: var(--muted); line-height: 1.5; font-size: .94rem; }
+    .open-hint { display: inline-block; margin-top: 16px; color: var(--purple); font-size: .88rem; }
+    .empty, .error {
+      padding: 28px; text-align: center; color: var(--muted); border: 1px dashed var(--line);
+      border-radius: 18px; grid-column: 1 / -1;
+    }
+    .detail { display: none; }
+    .detail.active { display: block; }
+    .home.hidden { display: none; }
+    .back {
+      border: 1px solid var(--line); background: var(--panel); color: var(--text);
+      padding: 10px 14px; border-radius: 12px; cursor: pointer; margin: 4px 0 22px;
+    }
+    .back:hover { border-color: var(--purple); }
+    .detail-panel {
+      padding: clamp(22px, 5vw, 38px); border: 1px solid var(--line);
+      border-radius: 22px; background: linear-gradient(145deg, #211d2e, #171420);
+    }
+    .detail-panel h2 { margin: 0 0 12px; font-size: clamp(1.6rem, 4vw, 2.3rem); }
+    .description { color: var(--muted); line-height: 1.75; white-space: pre-wrap; }
+    .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+    .link-btn {
+      display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+      color: white; background: var(--purple2); padding: 12px 17px; border-radius: 12px;
+      font-weight: 650; transition: filter .15s, transform .15s;
+    }
+    .link-btn:hover { filter: brightness(1.15); transform: translateY(-2px); }
+    .link-btn.secondary { background: #332b45; border: 1px solid #514568; }
+    .label { color: var(--muted); font-size: .8rem; text-transform: uppercase; letter-spacing: .1em; }
+    footer { border-top: 1px solid var(--line); padding: 22px 0 32px; color: #8e879f; font-size: .85rem; }
+    @media (max-width: 560px) {
+      header { padding-top: 24px; }
+      .toolbar { margin-top: 18px; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">🐱</div>
+      <div>
+        <h1>Gato Curioso dicas</h1>
+        <p class="tagline">Ferramentas úteis, dicas e descobertas!</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="home" class="home">
+      <div class="intro">
+        <h2>Explore minhas ferramentas</h2>
+        <p>Encontre ferramentas criadas para facilitar seu dia. Clique em uma delas para ver os detalhes e acessar os links.</p>
+      </div>
+      <div class="toolbar">
+        <input id="search" class="search" type="search" placeholder="🔎  Buscar ferramenta..." aria-label="Buscar ferramenta">
+      </div>
+      <div id="toolList" class="grid" aria-live="polite">
+        <div class="empty">Carregando ferramentas...</div>
+      </div>
+    </section>
+
+    <section id="detail" class="detail">
+      <button class="back" id="backButton">← Voltar para o início</button>
+      <div class="detail-panel">
+        <div class="label">Ferramenta</div>
+        <h2 id="detailTitle"></h2>
+        <div id="detailDescription" class="description"></div>
+        <div id="detailLinks" class="links"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap">🐾 Gato Curioso dicas · Feito para compartilhar ferramentas úteis.</div></footer>
+
+  <script>
+    const listElement = document.getElementById('toolList');
+    const searchInput = document.getElementById('search');
+    const home = document.getElementById('home');
+    const detail = document.getElementById('detail');
+    let tools = [];
+
+    function safeText(value) {
+      return typeof value === 'string' ? value : '';
+    }
+
+    function renderTools(query = '') {
+      const normalized = query.trim().toLocaleLowerCase('pt-BR');
+      const filtered = tools.filter(tool =>
+        `${tool.titulo || ''} ${tool.descricao || ''}`.toLocaleLowerCase('pt-BR').includes(normalized)
+      );
+      listElement.replaceChildren();
+
+      if (!filtered.length) {
+        const empty = document.createElement('div');
+        empty.className = 'empty';
+        empty.textContent = tools.length ? 'Nenhuma ferramenta encontrada. Tente outra busca!' : 'Ainda não há ferramentas cadastradas.';
+        listElement.appendChild(empty);
+        return;
+      }
+
+      filtered.forEach(tool => {
+        const card = document.createElement('button');
+        card.className = 'tool-card';
+        card.type = 'button';
+        const icon = document.createElement('div');
+        icon.className = 'tool-icon';
+        icon.textContent = '🧰';
+        const title = document.createElement('h3');
+        title.textContent = safeText(tool.titulo) || 'Ferramenta sem título';
+        const description = document.createElement('p');
+        description.textContent = safeText(tool.descricao) || 'Sem descrição.';
+        const hint = document.createElement('span');
+        hint.className = 'open-hint';
+        hint.textContent = 'Ver ferramenta →';
+        card.append(icon, title, description, hint);
+        card.addEventListener('click', () => openTool(tool));
+        listElement.appendChild(card);
+      });
+    }
+
+    function addLink(container, label, url, secondary = false) {
+      if (typeof url !== 'string' || !url.trim()) return;
+      try {
+        const parsed = new URL(url, window.location.href);
+        if (!['http:', 'https:'].includes(parsed.protocol)) return;
+        const anchor = document.createElement('a');
+        anchor.className = `link-btn${secondary ? ' secondary' : ''}`;
+        anchor.href = parsed.href;
+        anchor.target = '_blank';
+        anchor.rel = 'noopener noreferrer';
+        anchor.textContent = label;
+        container.appendChild(anchor);
+      } catch (_) {}
+    }
+
+    function openTool(tool) {
+      document.getElementById('detailTitle').textContent = safeText(tool.titulo) || 'Ferramenta';
+      document.getElementById('detailDescription').textContent = safeText(tool.descricao) || 'Sem descrição.';
+      const links = document.getElementById('detailLinks');
+      links.replaceChildren();
+      addLink(links, '🚀 Abrir ferramenta', tool.link);
+      addLink(links, '📘 Ver tutorial', tool.tutorial, true);
+      if (!links.children.length) {
+        const note = document.createElement('span');
+        note.className = 'description';
+        note.textContent = 'Nenhum link válido foi cadastrado.';
+        links.appendChild(note);
+      }
+      home.classList.add('hidden');
+      detail.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      history.pushState({ tool: true }, '', `#${encodeURIComponent(tool.id || tool.titulo || 'ferramenta')}`);
+    }
+
+    function showHome() {
+      detail.classList.remove('active');
+      home.classList.remove('hidden');
+      history.pushState({}, '', window.location.pathname + window.location.search);
+    }
+
+    document.getElementById('backButton').addEventListener('click', showHome);
+    window.addEventListener('popstate', () => {
+      detail.classList.remove('active');
+      home.classList.remove('hidden');
+    });
+    searchInput.addEventListener('input', event => renderTools(event.target.value));
+
+    fetch('./lista.json')
+      .then(response => {
+        if (!response.ok) throw new Error('Não foi possível carregar lista.json');
+        return response.json();
+      })
+      .then(data => {
+        if (!Array.isArray(data)) throw new Error('O conteúdo de lista.json precisa ser uma lista (array).');
+        tools = data;
+        renderTools();
+      })
+      .catch(error => {
+        listElement.replaceChildren();
+        const message = document.createElement('div');
+        message.className = 'error';
+        message.textContent = 'Não consegui carregar as ferramentas. Confira se o arquivo lista.json está na mesma pasta do site e se está em formato JSON válido.';
+        listElement.appendChild(message);
+        console.error(error);
+      });
+  </script>
+</body>
+</html>
